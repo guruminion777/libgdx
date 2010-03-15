@@ -14,7 +14,7 @@ public class MeshRendererTest implements RenderListener
 	@Override
 	public void dispose(Application app) 
 	{	
-		mesh.dispose();
+		
 	}
 
 	@Override
@@ -30,12 +30,15 @@ public class MeshRendererTest implements RenderListener
 	@Override
 	public void surfaceCreated(Application app) 
 	{			
-		FloatMesh m = new FloatMesh( 3, 3, true, 4, false, false, 0, 0, true, 3 );
-		m.setVertices( new float[] { -0.5f, -0.5f, 0, 1, 0, 0, 1,  
-									  0.5f, -0.5f, 0, 0, 1, 0, 1,
-									  0.0f,  0.5f, 0, 0, 0, 1, 1} );
-		m.setIndices( new short[] { 0, 1, 2 } );
-		mesh = new MeshRenderer( app.getGraphics().getGL10(), m, true );		
+		if( mesh == null )
+		{
+			FloatMesh m = new FloatMesh( 3, 3, true, false, false, 0, 0, true, 3 );
+			m.setVertices( new float[] { -0.5f, -0.5f, 0, 1, 0, 0, 1,  
+										  0.5f, -0.5f, 0, 0, 1, 0, 1,
+										  0.0f,  0.5f, 0, 0, 0, 1, 1} );
+			m.setIndices( new short[] { 0, 1, 2 } );
+			mesh = new MeshRenderer( app.getGraphics().getGL10(), m, true, true );		
+		}
 	}
 
 	public static void main( String[] argv )
