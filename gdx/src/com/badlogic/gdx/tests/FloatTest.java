@@ -51,18 +51,18 @@ public class FloatTest implements RenderListener
 		vertices.position(0);
 		gl.glColorPointer(4, GL10.GL_FLOAT, BYTES_PER_VERTEX, vertices );
 		
-//		gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-//		gl.glClientActiveTexture( GL10.GL_TEXTURE0 );
-//		gl.glActiveTexture( GL10.GL_TEXTURE0 );
-//		tex.bind();
-//		vertices.position(4);			
-//		gl.glTexCoordPointer( 2, GL10.GL_FLOAT, BYTES_PER_VERTEX, vertices );
-//		
-//		gl.glClientActiveTexture( GL10.GL_TEXTURE1 );
-//		gl.glActiveTexture( GL10.GL_TEXTURE1 );
-//		tex2.bind();
-//		vertices.position(6);			
-//		gl.glTexCoordPointer( 2, GL10.GL_FLOAT, BYTES_PER_VERTEX, vertices );
+		gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
+		gl.glClientActiveTexture( GL10.GL_TEXTURE0 );
+		gl.glActiveTexture( GL10.GL_TEXTURE0 );
+		tex.bind();
+		vertices.position(4);			
+		gl.glTexCoordPointer( 2, GL10.GL_FLOAT, BYTES_PER_VERTEX, vertices );
+		
+		gl.glClientActiveTexture( GL10.GL_TEXTURE1 );
+		gl.glActiveTexture( GL10.GL_TEXTURE1 );
+		tex2.bind();
+		vertices.position(6);			
+		gl.glTexCoordPointer( 2, GL10.GL_FLOAT, BYTES_PER_VERTEX, vertices );
 		
 		gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
 		vertices.position(8);
