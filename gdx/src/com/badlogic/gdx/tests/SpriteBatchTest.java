@@ -4,6 +4,7 @@ import javax.media.opengl.GL;
 
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.RenderListener;
+import com.badlogic.gdx.Files.FileType;
 import com.badlogic.gdx.backends.desktop.JoglApplication;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Font;
@@ -21,7 +22,7 @@ import com.badlogic.gdx.graphics.VertexAttributes.Usage;
 
 public class SpriteBatchTest implements RenderListener 
 {
-	int SPRITES = 1;
+	int SPRITES = 500;
 	
 	long startTime = System.nanoTime();
 	int frames = 0;
@@ -46,153 +47,48 @@ public class SpriteBatchTest implements RenderListener
 	public void render(Application app) 
 	{	
 		GL10 gl = app.getGraphics().getGL10();
+		gl.glClearColor( 0.7f, 0.7f, 0.7f, 1 );
 		gl.glClear( GL.GL_COLOR_BUFFER_BIT );
 		
-		spriteBatch.begin();				
-			renderSpriteBatch();
-		spriteBatch.end();			
+		float begin = 0;
+		float end = 0;
+		float draw1 = 0;
+		float draw2 = 0;
+		float drawText = 0;
+		
+		long start = System.nanoTime();
+		spriteBatch.begin();			
+		begin = (System.nanoTime()-start)/1000000000.0f;
+		
+		int len = coords.length;
+		start = System.nanoTime();
+		for( int i = 0; i < len; i+=2 )		
+			spriteBatch.draw( texture, coords[i], coords[i+1], 0, 0, 32, 32, Color.WHITE );
+		draw1 = (System.nanoTime()-start)/1000000000.0f;
+		
+		start = System.nanoTime();
+		for( int i = 0; i < coords2.length; i+=2 )		
+			spriteBatch.draw( texture2, coords2[i], coords2[i+1], 0, 0, 32, 32, Color.WHITE );
+		draw2 = (System.nanoTime()-start)/1000000000.0f;
+				
+		start = System.nanoTime();
+		spriteBatch.drawText( font, "Question?", 100, 300, Color.RED );		
+		spriteBatch.drawText( font, "and another this is a test", 200, 100, Color.WHITE );
+		spriteBatch.drawText( font, "all hail and another this is a test", 200, 200, Color.WHITE );
+		drawText = (System.nanoTime()-start)/1000000000.0f;
+		
+		start = System.nanoTime();
+		spriteBatch.end();
+		end = (System.nanoTime()-start)/1000000000.0f;
 		
 		if( System.nanoTime() - startTime > 1000000000 )
 		{
-			app.log( "SpriteBatch", "fps: " + frames );
+			app.log( "SpriteBatch", "fps: " + frames + ", render calls: " + spriteBatch.renderCalls + ", " + begin + ", " + draw1 + ", " + draw2 + ", " + drawText + ", " + end );
 			frames = 0;
 			startTime = System.nanoTime();
 		}
 		frames++;
-	}
-	
-	private void renderMesh( )
-	{
-		int srcX = 0;
-		int srcY = 0;
-		int srcWidth = 16;
-		int srcHeight = 16;
-		float invTexWidth = 1.0f / texture.getWidth();
-		float invTexHeight = 1.0f / texture.getHeight();	
-		int idx = 0;
-		Color tint = Color.WHITE;
-				
-		for( int i = 0; i < coords.length; i+= 2 )
-		{
-			int x = coords[i];
-			int y = coords[i+1];
-			float u = srcX * invTexWidth;
-			float v = srcY * invTexHeight;
-			float u2 = (srcX + srcWidth) * invTexWidth;
-			float v2 = (srcY + srcHeight) * invTexHeight;
-			float fx = (float)x;
-			float fy = (float)y;
-			float fx2 = (float)(x + srcWidth);
-			float fy2 = (float)(y - srcHeight);		
-			
-			vertices[idx++] = fx;
-			vertices[idx++] = fy;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u; vertices[idx++] = v; 
-			
-			vertices[idx++] = fx;
-			vertices[idx++] = fy2;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u; vertices[idx++] = v2;
-			
-			vertices[idx++] = fx2;
-			vertices[idx++] = fy2;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u2; vertices[idx++] = v2;
-			
-			vertices[idx++] = fx2;
-			vertices[idx++] = fy2;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u2; vertices[idx++] = v2;
-			
-			vertices[idx++] = fx2;
-			vertices[idx++] = fy;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u2; vertices[idx++] = v;
-			
-			vertices[idx++] = fx;
-			vertices[idx++] = fy;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u; vertices[idx++] = v; 
-		}		
-		
-		texture.bind();
-		mesh.setVertices( vertices );
-		mesh.render(GL10.GL_TRIANGLES);
-		
-		idx = 0;
-		for( int i = 0; i < coords2.length; i+= 2 )
-		{
-			int x = coords2[i];
-			int y = coords2[i+1];
-			float u = srcX * invTexWidth;
-			float v = srcY * invTexHeight;
-			float u2 = (srcX + srcWidth) * invTexWidth;
-			float v2 = (srcY + srcHeight) * invTexHeight;
-			float fx = (float)x;
-			float fy = (float)y;
-			float fx2 = (float)(x + srcWidth);
-			float fy2 = (float)(y - srcHeight);		
-			
-			vertices[idx++] = fx;
-			vertices[idx++] = fy;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u; vertices[idx++] = v; 
-			
-			vertices[idx++] = fx;
-			vertices[idx++] = fy2;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u; vertices[idx++] = v2;
-			
-			vertices[idx++] = fx2;
-			vertices[idx++] = fy2;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u2; vertices[idx++] = v2;
-			
-			vertices[idx++] = fx2;
-			vertices[idx++] = fy2;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u2; vertices[idx++] = v2;
-			
-			vertices[idx++] = fx2;
-			vertices[idx++] = fy;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u2; vertices[idx++] = v;
-			
-			vertices[idx++] = fx;
-			vertices[idx++] = fy;
-			vertices[idx++] = tint.r; vertices[idx++] = tint.g; vertices[idx++] = tint.b; vertices[idx++] = tint.a;
-			vertices[idx++] = u; vertices[idx++] = v; 
-		}		
-		
-		texture2.bind();
-		mesh.setVertices( vertices );
-		mesh.render(GL10.GL_TRIANGLES);
-	}
-	
-	private void renderSpriteBatch( )
-	{
-		int len = coords.length;
-		
-		for( int i = 0; i < len; i+=2 )		
-			spriteBatch.draw( texture, coords[i], coords[i+1], 0, 0, 16, 16, Color.WHITE );
-		
-		for( int i = 0; i < coords2.length; i+=2 )		
-			spriteBatch.draw( texture2, coords2[i], coords2[i+1], 0, 0, 16, 16, Color.WHITE );
-				
-		spriteBatch.drawText( font, "and another this is a test", 100, 100, Color.WHITE );		
-		spriteBatch.drawText( font, "and another this is a test", 200, 100, Color.WHITE );
-		spriteBatch.drawText( font, "all hail and another this is a test", 200, 200, Color.WHITE );
-	}
-	
-	private void renderSpriteBatchBulk( )
-	{				
-		spriteBatch.draw( texture, coords, 0, 0, 16, 16, Color.WHITE );					
-		spriteBatch.draw( texture2, coords2, 0, 0, 16, 16, Color.WHITE );		
-		spriteBatch.drawText( font, "and another this is a test", 100, 100, Color.WHITE );		
-		spriteBatch.drawText( font, "and another this is a test", 200, 100, Color.WHITE );
-		spriteBatch.drawText( font, "all hail and another this is a test", 200, 200, Color.WHITE );
-	}
+	}		
 
 	@Override
 	public void surfaceChanged(Application app, int width, int height) 
@@ -205,25 +101,16 @@ public class SpriteBatchTest implements RenderListener
 	{					
 		spriteBatch = new SpriteBatch( app.getGraphics() );
 		
-		Pixmap pixmap = app.getGraphics().newPixmap(32, 32, Format.RGBA8888 );
-		pixmap.setColor(1, 0, 0, 1 );
-		pixmap.fill();
-		pixmap.setColor(0, 1, 0, 1 );
-		pixmap.drawLine(0, 0, 32, 32);
-		pixmap.drawLine(32, 0, 0, 32);
-		pixmap.setColor(0, 0, 1, 1 );
-		pixmap.drawLine(0, 0, 31, 0 );
-		pixmap.drawLine(0, 0, 0, 31 );
-		pixmap.drawLine(31, 0, 31, 31 );
-		pixmap.drawLine(0, 31, 31, 31 );		
-		texture = app.getGraphics().newTexture( pixmap, TextureFilter.Linear, TextureFilter.Linear, TextureWrap.ClampToEdge, TextureWrap.ClampToEdge, true );
+		Pixmap pixmap = app.getGraphics().newPixmap( app.getFiles().getFileHandle( "data/badlogicsmall.jpg", FileType.Internal ) );		
+		texture = app.getGraphics().newTexture( 32, 32, Format.RGB565, TextureFilter.Nearest, TextureFilter.Nearest, TextureWrap.ClampToEdge, TextureWrap.ClampToEdge, true );
+		texture.draw( pixmap, 0, 0);
 		
-		pixmap = app.getGraphics().newPixmap(32, 32, Format.RGBA8888 );
+		pixmap = app.getGraphics().newPixmap(32, 32, Format.RGB565 );
 		pixmap.setColor(1, 1, 0, 1 );
 		pixmap.fill();
 		texture2 = app.getGraphics().newTexture( pixmap, TextureFilter.Nearest, TextureFilter.Nearest, TextureWrap.ClampToEdge, TextureWrap.ClampToEdge, true );
 		
-		font = app.getGraphics().newFont( "Arial", 44, FontStyle.Plain, true );
+		font = app.getGraphics().newFont( "Arial", 32, FontStyle.Plain, true );
 		
 		for( int i = 0; i < coords.length; i+=2 )
 		{
@@ -231,11 +118,7 @@ public class SpriteBatchTest implements RenderListener
 			coords[i+1] = (int)(Math.random() * app.getGraphics().getHeight());
 			coords2[i] = (int)(Math.random() * app.getGraphics().getWidth());
 			coords2[i+1] = (int)(Math.random() * app.getGraphics().getHeight());
-		}
-		
-		mesh = new Mesh( app.getGraphics(), true, false, false, 6 * SPRITES, 0, new VertexAttribute( Usage.Position, 2, "a_position" ),
-																				new VertexAttribute( Usage.Color, 4, "a_color" ),
-																				new VertexAttribute( Usage.TextureCoordinates, 2, "a_texCoords" ) );
+		}		
 	}
 
 	public static void main( String[] argv )
