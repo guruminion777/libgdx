@@ -81,10 +81,10 @@ JNIEXPORT jboolean JNICALL Java_com_badlogic_gdx_physics_box2d_joints_LineJoint_
 
 /*
  * Class:     com_badlogic_gdx_physics_box2d_joints_LineJoint
- * Method:    jniSetMotorEnabled
+ * Method:    jniSetMotorSpeed
  * Signature: (JF)V
  */
-JNIEXPORT void JNICALL Java_com_badlogic_gdx_physics_box2d_joints_LineJoint_jniSetMotorEnabled
+JNIEXPORT void JNICALL Java_com_badlogic_gdx_physics_box2d_joints_LineJoint_jniSetMotorSpeed
   (JNIEnv *, jobject, jlong, jfloat);
 
 /*
