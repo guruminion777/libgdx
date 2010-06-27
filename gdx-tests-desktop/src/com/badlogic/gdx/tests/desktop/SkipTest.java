@@ -1,4 +1,4 @@
-package com.badlogic.gdx;
+package com.badlogic.gdx.tests.desktop;
 
 import java.nio.ShortBuffer;
 

@@ -14,15 +14,15 @@
  *  You should have received a copy of the GNU General Public License
  *  along with libgdx.  If not, see <http://www.gnu.org/licenses/>.
  */
-package com.badlogic.gdx;
+package com.badlogic.gdx.tests.desktop;
 
 import com.badlogic.gdx.backends.desktop.JoglApplication;
 
-public class ObjTest 
+public class AudioDeviceTest 
 {
 	public static void main( String[] argv )
 	{
-		JoglApplication app = new JoglApplication( "Obj Test", 480, 320, false );
-		app.getGraphics().setRenderListener( new com.badlogic.gdx.tests.ObjTest() );
+		JoglApplication app = new JoglApplication( "AudioDevice Test", 480, 320, false );
+		app.getGraphics().setRenderListener( new com.badlogic.gdx.tests.AudioDeviceTest() );
 	}
 }

@@ -14,23 +14,15 @@
  *  You should have received a copy of the GNU General Public License
  *  along with libgdx.  If not, see <http://www.gnu.org/licenses/>.
  */
-package com.badlogic.gdx;
+package com.badlogic.gdx.tests.desktop;
 
 import com.badlogic.gdx.backends.desktop.JoglApplication;
 
-/**
- * A simple Pong remake showing how easy it is to quickly
- * prototype a game with libgdx.
- * 
- * @author mzechner
- *
- */
-public class Pong 
+public class ImmediateModeRendererTest 
 {
 	public static void main( String[] argv )
 	{
-		// we create a new JoglApplication and register a new Pong instances as the RenderListener
-		JoglApplication app = new JoglApplication( "Pong", 480, 320, false );
-		app.getGraphics().setRenderListener( new com.badlogic.gdx.tests.Pong() );
+		JoglApplication app = new JoglApplication( "Immediate Mode Test", 480, 320, false );
+		app.getGraphics().setRenderListener( new com.badlogic.gdx.tests.ImmediateModeRendererTest() );
 	}
 }
