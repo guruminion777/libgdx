@@ -66,7 +66,6 @@ public class MoveTo implements Action
 		}
 		
 		float alpha = taken * invDuration;
-		
 		target.x = startX + deltaX * alpha;
 		target.y = startY + deltaY * alpha;
 	}
