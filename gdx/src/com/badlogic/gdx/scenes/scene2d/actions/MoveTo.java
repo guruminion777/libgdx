@@ -27,8 +27,6 @@ public class MoveTo implements Action
 	private float taken = 0;
 	private Actor target;
 	private boolean done;
-	private static final Vector2 point = new Vector2( );
-	
 	public static MoveTo $( float x, float y, float duration )
 	{
 		MoveTo action = pool.newObject();
@@ -43,9 +41,6 @@ public class MoveTo implements Action
 	public void setTarget(Actor actor) 
 	{
 		this.target = actor;
-		point.set( x, y );
-		if( actor.parent != null )
-			actor.parent.toLocalCoordinates( point );
 		this.startX = target.x;
 		this.startY = target.y;
 		this.deltaX = x - target.x;
