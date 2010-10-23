@@ -15,6 +15,8 @@
  ******************************************************************************/
 package com.badlogic.gdx.files;
 
+import java.io.InputStream;
+
 /**
  * A file handle represents a system dependant representation of an
  * internal or external file. FileHandles can only be created via
@@ -25,5 +27,5 @@ package com.badlogic.gdx.files;
  */
 public interface FileHandle 
 {
-	
+	public InputStream getInputStream ();
 }
