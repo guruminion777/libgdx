@@ -17,7 +17,7 @@ import com.badlogic.gdx.backends.desktop.JoglApplication;
 
 public class BitmapFontTest {
 	public static void main (String[] argv) {
-		JoglApplication app = new JoglApplication("BitmapFont Test", 480, 320, false);
+		JoglApplication app = new JoglApplication("BitmapFont Flip Test", 480, 320, false);
 		app.getGraphics().setRenderListener(new com.badlogic.gdx.tests.BitmapFontTest());
 	}
 }

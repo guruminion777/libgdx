@@ -33,7 +33,7 @@ public class BitmapFontTest implements RenderListener {
 		logoSprite.setColor(1, 1, 1, 0.5f);
 
 		font = new BitmapFont(Gdx.files.getFileHandle("data/verdana39.fnt", FileType.Internal), Gdx.files.getFileHandle(
-			"data/verdana39.png", FileType.Internal));
+			"data/verdana39.png", FileType.Internal), false);
 
 		Gdx.input.addInputListener(new InputAdapter() {
 			public boolean touchDown (int x, int y, int pointer) {
@@ -51,7 +51,7 @@ public class BitmapFontTest implements RenderListener {
 		font.cacheText(cache1, "(cached)", 10, 76, Color.WHITE);
 
 		String text = "Sphinx of black quartz,\njudge my vow.";
-		font.cacheMultiLineText(cache2, text, 5, 310, Color.RED, 470, BitmapFont.HAlignment.LEFT);
+		font.cacheMultiLineText(cache2, text, 5, 310, Color.RED);
 
 		text = "How quickly\ndaft jumping zebras vex.";
 		font.cacheMultiLineText(cache3, text, 5, 210, Color.BLUE, 470, BitmapFont.HAlignment.CENTER);
@@ -88,9 +88,10 @@ public class BitmapFontTest implements RenderListener {
 		String text = "Forsaking monastic tradition, twelve jovial friars gave\nup their vocation for a questionable existence on the flying trapeze.";
 		red.a = alpha;
 		font.drawWrappedText(spriteBatch, text, 0, 310, red, 480, HAlignment.CENTER);
-		if (alpha > 0.66f) return;
 
 		font.draw(spriteBatch, "(normal)", 10, 76, Color.WHITE);
+
+		if (alpha > 0.6f) return;
 
 		text = "Sphinx of black quartz,\njudge my vow.";
 		font.drawMultiLineText(spriteBatch, text, 5, 310, Color.RED);
@@ -106,9 +107,11 @@ public class BitmapFontTest implements RenderListener {
 		red.a = alpha;
 		cache5.setColor(red);
 		cache5.draw(spriteBatch);
-		if (alpha > 0.66f) return;
 
 		cache1.draw(spriteBatch);
+
+		if (alpha > 0.6f) return;
+
 		cache2.draw(spriteBatch);
 		cache3.draw(spriteBatch);
 		cache4.draw(spriteBatch);
