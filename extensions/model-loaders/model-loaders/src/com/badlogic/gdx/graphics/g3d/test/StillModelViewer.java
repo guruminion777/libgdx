@@ -11,6 +11,8 @@ import com.badlogic.gdx.graphics.GL10;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.VertexAttributes.Usage;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g3d.loaders.collada.ColladaLoader;
 import com.badlogic.gdx.graphics.g3d.loaders.g3d.chunks.ChunkReader;
 import com.badlogic.gdx.graphics.g3d.loaders.g3d.chunks.G3dLoader;
@@ -35,6 +37,8 @@ public class StillModelViewer implements ApplicationListener {
 	String fileName;
 	String textureFileName;
 	FPSLogger fps = new FPSLogger();
+	SpriteBatch batch;
+	BitmapFont font;
 	
 	public StillModelViewer(String fileName, String textureFileName) {
 		this.fileName = fileName;
@@ -69,7 +73,9 @@ public class StillModelViewer implements ApplicationListener {
 		cam.near = 0.1f;
 		cam.far = 1000;
 		
-		renderer = new ImmediateModeRenderer();		
+		renderer = new ImmediateModeRenderer();
+		batch = new SpriteBatch();
+		font = new BitmapFont();
 	}
 	
 	private boolean hasNormals() {
@@ -89,17 +95,11 @@ public class StillModelViewer implements ApplicationListener {
 		Gdx.gl.glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
 		Gdx.gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
 		Gdx.gl.glEnable(GL10.GL_DEPTH_TEST);		
-
-		
-		cam.position.set(0, 6, 85f);
-		cam.direction.set(0,0,-1);
-		cam.up.set(0,1,0);		
+			
 		cam.update();
 		cam.apply(Gdx.gl10);		
 		
-		drawAxes();
-		
-//		Gdx.gl.glEnable(GL10.GL_CULL_FACE);
+		drawAxes();	
 		
 		if(hasNormals) {
 			Gdx.gl.glEnable(GL10.GL_LIGHTING);
@@ -125,6 +125,10 @@ public class StillModelViewer implements ApplicationListener {
 		if(hasNormals) {
 			Gdx.gl.glDisable(GL10.GL_LIGHTING);
 		}
+		
+		batch.begin();
+		font.draw(batch, "fps: " + Gdx.graphics.getFramesPerSecond(), 20, 30);
+		batch.end();
 		
 		fps.log();
 	}
@@ -165,6 +169,6 @@ public class StillModelViewer implements ApplicationListener {
 //			System.exit(-1);
 //		}
 //		new JoglApplication(new StillModelViewer(argv[0], argv.length==2?argv[1]:null), "StillModel Viewer", 800, 480, false);
-		new JoglApplication(new StillModelViewer("data/test.obj", "data/test.png"), "StillModel Viewer", 800, 480, false);
+		new JoglApplication(new StillModelViewer("data/boy_plotted.dae", "data/boy_lowpoly_color.png"), "StillModel Viewer", 800, 480, false);
 	}
 }
