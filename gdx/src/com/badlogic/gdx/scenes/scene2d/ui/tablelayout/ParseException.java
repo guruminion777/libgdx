@@ -24,8 +24,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  ******************************************************************************/
+
 package com.badlogic.gdx.scenes.scene2d.ui.tablelayout;
 
+/** @author Nathan Sweet */
 public class ParseException extends RuntimeException {
 	public int line, column;
 
