@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  ******************************************************************************/
+
 package com.badlogic.gdx.tests;
 
 import com.badlogic.gdx.Gdx;
@@ -52,9 +53,9 @@ public class LabelTest extends GdxTest {
 		table.x = table.y = 100;
 
 		table.debug();
-		table.add(new Label(null, "This is regular text.", skin.getStyle("default", LabelStyle.class)));
+		table.add(new Label("This is regular text.", skin.getStyle("default", LabelStyle.class)));
 		table.row();
-		table.add(new Label(null, "This is regular text\nwith a newline.", skin.getStyle("default", LabelStyle.class)));
+		table.add(new Label("This is regular text\nwith a newline.", skin.getStyle("default", LabelStyle.class)));
 	}
 
 	@Override
@@ -73,7 +74,7 @@ public class LabelTest extends GdxTest {
 		font.draw(batch, "The quick brown fox jumped over the lazy cow.", x, y);
 		batch.end();
 
-		drawLine(x, y- font.getDescent(), x + 1000, y- font.getDescent());
+		drawLine(x, y - font.getDescent(), x + 1000, y - font.getDescent());
 		drawLine(x, y - font.getCapHeight() + font.getDescent(), x + 1000, y - font.getCapHeight() + font.getDescent());
 	}
 
