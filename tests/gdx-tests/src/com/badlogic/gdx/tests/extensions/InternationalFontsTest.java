@@ -1,5 +1,5 @@
 
-package com.badlogic.gdx.tests;
+package com.badlogic.gdx.tests.extensions;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL10;

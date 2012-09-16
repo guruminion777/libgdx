@@ -14,70 +14,52 @@
  * limitations under the License.
  ******************************************************************************/
 
-package com.badlogic.gdx.tests;
+package com.badlogic.gdx.tests.extensions;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.AudioDevice;
+import com.badlogic.gdx.audio.io.Mpg123Decoder;
 import com.badlogic.gdx.audio.io.VorbisDecoder;
-import com.badlogic.gdx.audio.transform.SoundTouch;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.tests.utils.GdxTest;
 
-/** Demonstrates how to read an OGG file and play it back with a {@link VorbisDecoder} as well as how to alter the audio pitch with
- * the {@link SoundTouch} API exposed in the gdx-audio extension.
+/** Demonstrates how to read and playback an OGG file with the {@link VorbisDecoder} found in the gdx-audio extension.
  * @author mzechner */
-public class SoundTouchTest extends GdxTest {
+public class Mpg123Test extends GdxTest {
 	/** the file to playback **/
-	private static final String FILE = "data/cloudconnected.ogg";
+	private static final String FILE = "data/8.12.mp3";
 	/** a VorbisDecoder to read PCM data from the ogg file **/
-	VorbisDecoder decoder;
+	Mpg123Decoder decoder;
 	/** an AudioDevice for playing back the PCM data **/
 	AudioDevice device;
-	/** SoundTouch instance to modify the PCM data **/
-	SoundTouch soundTouch;
 
 	@Override
 	public void create () {
 		// copy ogg file to SD card, can't playback from assets
-		FileHandle externalFile = Gdx.files.external("tmp/test.ogg");
+		FileHandle externalFile = Gdx.files.external("tmp/test.mp3");
 		Gdx.files.internal(FILE).copyTo(externalFile);
 
 		// Create the decoder and log some properties. Note that we need
-		// and external or absolute file!
-		decoder = new VorbisDecoder(externalFile);
-		Gdx.app.log("SoundTouchTest", "channels: " + decoder.getChannels() + ", rate: " + decoder.getRate() + ", length: "
-			+ decoder.getLength());
+		// an external or absolute file
+		decoder = new Mpg123Decoder(externalFile);
+		Gdx.app.log("Mp3",
+			"channels: " + decoder.getChannels() + ", rate: " + decoder.getRate() + ", length: " + decoder.getLength());
 
 		// Create an audio device for playback
 		device = Gdx.audio.newAudioDevice(decoder.getRate(), decoder.getChannels() == 1 ? true : false);
-
-		// Create the SoundTouch instance
-		soundTouch = new SoundTouch();
-		soundTouch.setChannels(decoder.getChannels());
-		soundTouch.setSampleRate(decoder.getRate());
-		soundTouch.setPitchSemiTones(2);
 
 		// start a thread for playback
 		Thread playbackThread = new Thread(new Runnable() {
 			@Override
 			public void run () {
+				int readSamples = 0;
 				// we need a short[] to pass the data to the AudioDevice
 				short[] samples = new short[2048];
-				int readSamples = 0;
 
-				// read until we reach the end of the file, we read the file
-				// fully as SoundTouch#receiveSamples returns uneven numbers
-				// of samples from time to time. Could be solved with a ring
-				// buffer :)
+				// read until we reach the end of the file
 				while ((readSamples = decoder.readSamples(samples, 0, samples.length)) > 0) {
-					// process samples with sound touch, divide by 2 for stereo samples
-					// as one sample contains both left and right channel data in SoundTouch.
-					soundTouch.putSamples(samples, 0, readSamples / decoder.getChannels());
-				}
-
-				// read the samples from SoundTouch and play them back
-				while ((readSamples = soundTouch.receiveSamples(samples, 0, samples.length / decoder.getChannels())) > 0) {
-					device.writeSamples(samples, 0, readSamples * decoder.getChannels());
+					// write the samples to the AudioDevice
+					device.writeSamples(samples, 0, readSamples);
 				}
 			}
 		});
@@ -92,7 +74,7 @@ public class SoundTouchTest extends GdxTest {
 		device.dispose();
 		decoder.dispose();
 		// kill the file again
-		Gdx.files.external("tmp/test.ogg").delete();
+		Gdx.files.external("tmp/test.mp3").delete();
 	}
 
 	@Override
